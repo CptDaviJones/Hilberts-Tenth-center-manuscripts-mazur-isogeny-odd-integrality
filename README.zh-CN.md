@@ -8,7 +8,13 @@
 
 设 $`E/\mathbb{Q}`$ 为椭圆曲线，$`Q\in E(\overline{\mathbb{Q}})`$ 的阶 $`N`$ 是素数，且 $`N=11`$ 或 $`N\geq17`$。假设每个 $`\sigma\in\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})`$ 都把 $`Q`$ 送到它的某个倍点。换言之，循环子群 $`\langle Q\rangle`$ 在 Galois 作用下稳定，生成元允许取在代数闭包中。
 
-那么对每个奇素数 $`p`$，都有 $`p\nmid\mathrm{den}(j(E))`$。等价地，$`j(E)\in\mathbb{Z}[1/2]`$。**结论覆盖 $`p=N`$**，允许分母含有因子 2。命题不涉及 $`N=13`$。
+那么对每个奇素数 $`p`$，都有 $`p\nmid\mathrm{den}(j(E))`$。等价地，$`j(E)\in\mathbb{Z}[1/2]`$。**结论覆盖 $`p=N`$**，允许分母含有因子 2。
+
+### 为什么排除 $`N=13`$？
+
+$`N=11`$ 或 $`N\geq17`$ 是 goldbach.tech 原题的条件。原题要求 `(addOrderOf Q).Prime`，并明确写出 `addOrderOf Q = 11 ∨ 17 ≤ addOrderOf Q`。对于素数 $`N`$，这与 Mazur 原论文定理 1 的条件 $`N=11`$ 或 $`N>13`$ 等价。Mazur 的结论是 $`j(E)`$ 为整数，本题要求它在每个奇素数处为整。 [goldbach.tech 原题](https://www.goldbach.tech/api/v1/tasks/L-center-manuscripts-mazur-isogeny-odd-integrality) · [Mazur，《Rational isogenies of prime degree》](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf)
+
+当 $`N=13`$ 时，模曲线 $`X_0(13)`$ 的亏格为零，雅可比簇 $`J_0(13)`$ 是平凡的，所以尖点差类 $`C=[0-\infty]`$ 为零。下面的证明需要 $`C\ne0`$，才能从 $`tC=C`$ 和 $`tC=0`$ 得出矛盾。
 
 ```lean
 import MazurOdd

@@ -8,7 +8,13 @@ This repository proves [goldbach.tech](https://www.goldbach.tech/) task [L-cente
 
 Let $`E/\mathbb{Q}`$ be an elliptic curve. Suppose $`Q\in E(\overline{\mathbb{Q}})`$ has prime order $`N`$, with $`N=11`$ or $`N\geq17`$. Assume that each $`\sigma\in\mathrm{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})`$ takes $`Q`$ to a multiple of $`Q`$. This says that the cyclic subgroup $`\langle Q\rangle`$ is Galois-stable. Its generator need not be rational.
 
-Then $`p\nmid\mathrm{den}(j(E))`$ for every odd prime $`p`$. Equivalently, $`j(E)\in\mathbb{Z}[1/2]`$. **This includes $`p=N`$** and allows a power of 2 in the denominator. The statement excludes level 13.
+Then $`p\nmid\mathrm{den}(j(E))`$ for every odd prime $`p`$. Equivalently, $`j(E)\in\mathbb{Z}[1/2]`$. **This includes $`p=N`$** and allows a power of 2 in the denominator.
+
+### Why is $`N=13`$ excluded?
+
+The condition $`N=11`$ or $`N\geq17`$ comes from the original goldbach.tech task. Its Lean statement requires `(addOrderOf Q).Prime` and explicitly assumes `addOrderOf Q = 11 ∨ 17 ≤ addOrderOf Q`. For prime $`N`$, this is equivalent to the condition $`N=11`$ or $`N>13`$ in Theorem 1 of Mazur's paper. Mazur proves that $`j(E)`$ is an integer. The goldbach.tech task asks for integrality at every odd prime. [Original goldbach.tech task](https://www.goldbach.tech/api/v1/tasks/L-center-manuscripts-mazur-isogeny-odd-integrality) · [Mazur, *Rational isogenies of prime degree*](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf)
+
+At $`N=13`$, the modular curve $`X_0(13)`$ has genus zero and its Jacobian $`J_0(13)`$ is trivial, so the cuspidal class $`C=[0-\infty]`$ vanishes. The proof below needs $`C\ne0`$ to derive a contradiction from $`tC=C`$ and $`tC=0`$.
 
 ```lean
 import MazurOdd
