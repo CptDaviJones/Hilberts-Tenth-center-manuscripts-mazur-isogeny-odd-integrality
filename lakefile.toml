@@ -9,8 +9,8 @@ backward.isDefEq.respectTransparency.types = false
 
 [[require]]
 name = "flt_e2e"
-git = "https://github.com/TianyiPeng/fermats-last-theorem.git"
-rev = "9e5f05a13048588eeef806e16f4cb2161801bc8a"
+git = "https://github.com/anthropics/fermats-last-theorem.git"
+rev = "6e837e75355538c7f80bab5b956861e86c4eacc2"
 
 [[lean_lib]]
 name = "MazurOdd"

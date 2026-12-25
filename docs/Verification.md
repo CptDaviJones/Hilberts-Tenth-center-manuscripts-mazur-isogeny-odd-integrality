@@ -2,7 +2,13 @@
 
 [English](../README.md) · [中文](../README.zh-CN.md) · [Import index · 导入索引](FLT-imports.md) · [Check output · 检查输出](checks.txt)
 
-## Scope · 范围
+## Dependency change · 依赖变更
+
+The current [Anthropic revision](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) and the [TianyiPeng revision used for the Spot build](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) have identical Git trees for Definitions, P2M and Theorems. The upstream `lakefile.lean`, `lake-manifest.json` and `lean-toolchain` files also match byte for byte. Starting at the 71 direct imports, a local comparison matched all 10,888 paths, Git blob IDs, sizes and SHA-256 digests. The build and replay results below and the archived `checks.txt` refer to the earlier run. The Anthropic pin has been checked at the source and configuration level only.
+
+本地核对了两个固定提交的三个源码目录及上游 Lake 配置、依赖锁定文件与工具链。由 71 个导入入口递归得到的 10,888 份源码路径、Git 对象、大小和 SHA-256 摘要全部相同。下表和 `checks.txt` 中的编译及重放记录来自 TianyiPeng 版本。切换至 Anthropic 地址后已完成源码与配置核对，尚未重新构建。
+
+## Previous build · 历史构建记录
 
 The target is [L-center-manuscripts-mazur-isogeny-odd-integrality](https://www.goldbach.tech/api/v1/tasks/L-center-manuscripts-mazur-isogeny-odd-integrality). The [public theorem](../MazurOdd.lean) preserves the qualified name and literal proposition from the task snapshot. [The verification script](../scripts/verify.py) checks the stored digest of the proposition, from `by` through `E.j.den`, in UTF-8 with LF newlines and no trailing newline. It does not retrieve the live task.
 
@@ -11,7 +17,7 @@ The target is [L-center-manuscripts-mazur-isogeny-odd-integrality](https://www.g
 | Check · 检查 | Result · 结果 |
 | --- | --- |
 | Statement SHA-256 · 命题正文 | `60b7f8ea3e93e2a9b984e6d5192aaebd7b435e3394f44e012b30b84b887c2292` |
-| Environment · 环境 | Linux x86-64, Lean 4.33.1 · [toolchain](../lean-toolchain) · [locked dependencies](../lake-manifest.json) |
+| Environment · 环境 | Linux x86-64, Lean 4.33.1 · [toolchain](../lean-toolchain) · [original lockfile](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/blob/f36ab0f08739713392c0133e2f79146206bfabc6/lake-manifest.json) |
 | `lake build` | 117 local library modules, including the entry point · 117 个本地库模块，含原题入口 |
 | `lake env lean Examples.lean` | Direct assembly and four applications passed · 三步直接组合和四个推论均通过 |
 | `#print axioms` | 7 reports, each containing exactly `propext`, `Classical.choice` and `Quot.sound` · 7 项结果均只含这三项 |
@@ -35,7 +41,7 @@ Of the 117 local library modules, 102 contribute declarations to this audit. The
 | 10,888 | FLT modules in the transitive import graph · 递归导入的 FLT 模块，包含直接导入 |
 | 10,565 | FLT modules contributing declarations to the theorem audit · 原题证明依赖审计中实际提供声明的 FLT 模块 |
 
-The earlier AWS Spot logs record `Built` for 10,866 of these 10,888 modules in the initial run and for the remaining 22 in follow-up runs. Counts use distinct module names in `Definitions`, `P2M` and `Theorems`. We matched the source files against the pinned [FLT revision](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) and checked for the corresponding `.olean` files in both working copies. In the standalone checkout each imported source also matched its blob ID in the pinned Git tree. For the standalone build, the local library started without compiled outputs and reused the dependency cache. Timing and the number of Lake jobs vary with the cache.
+The earlier AWS Spot logs record `Built` for 10,866 of these 10,888 modules in the initial run and for the remaining 22 in follow-up runs. Counts use distinct module names in `Definitions`, `P2M` and `Theorems`. We matched the source files against the [FLT revision used for the Spot build](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) and checked for the corresponding `.olean` files in both working copies. In the standalone checkout each imported source also matched its blob ID in the pinned Git tree. For the standalone build, the local library started without compiled outputs and reused the dependency cache. Timing and the number of Lake jobs vary with the cache.
 
 先前 AWS Spot 的构建日志中，首次运行记录了相关模块中的 10,866 个，后续运行记录了其余 22 个，均有 `Built` 记录。统计按 `Definitions`、`P2M` 和 `Theorems` 下的模块名去重。我们核对了两份工作目录中的源码摘要和相应 `.olean` 文件。独立项目中每份导入源码也逐一匹配了锁定提交中对应的 Git 文件对象标识。独立项目重新编译了本地库，复用了外部依赖缓存。Lake 的任务数会受缓存影响，不能直接当作模块数。
 
@@ -47,7 +53,7 @@ The earlier AWS Spot logs record `Built` for 10,866 of these 10,888 modules in t
 fc75a62e5d1cda4bae54ece102f64c4de85d2db54fe0b8ef2f7b3055e7cc2dd7
 ```
 
-## Reproduce · 如何复核
+## Check the current revision · 复核当前版本
 
 Run from the root with pinned dependencies. The Python script uses only the standard library. The second command includes the checks from the first and adds the proof traversal and replay. The project is large. Reduce the thread count on machines with less RAM.
 

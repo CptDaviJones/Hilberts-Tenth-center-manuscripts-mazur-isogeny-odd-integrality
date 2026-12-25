@@ -11,8 +11,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
+FLT_URL = "https://github.com/anthropics/fermats-last-theorem.git"
 PINS = {
-    "flt_e2e": "9e5f05a13048588eeef806e16f4cb2161801bc8a",
+    "flt_e2e": "6e837e75355538c7f80bab5b956861e86c4eacc2",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
 }
 GOAL = "Conjectures.CenterManuscripts.MazurIsogenyOddIntegrality"
@@ -60,7 +61,11 @@ def check_sources():
     packages = {p["name"]: p for p in manifest["packages"]}
     for name, rev in PINS.items():
         require(packages[name].get("rev") == rev, f"Unexpected pin for {name}")
-    require(PINS["flt_e2e"] in read("lakefile.toml"), "Check lakefile.toml")
+    flt = packages["flt_e2e"]
+    require(flt.get("url") == FLT_URL, "Unexpected FLT repository in lake-manifest.json")
+    require(flt.get("inputRev") == PINS["flt_e2e"], "Unexpected FLT input revision")
+    config = read("lakefile.toml")
+    require(FLT_URL in config and PINS["flt_e2e"] in config, "Check lakefile.toml")
     header = f"theorem {GOAL} : ("
     entry = read("MazurOdd.lean")
     require(entry.count(header) == 1, "Expected exactly one public theorem header")

@@ -108,33 +108,33 @@ For a compact reconstruction, start with [two theorems in Examples.lean](Example
 
 ## Why FLT is a dependency
 
-FLT here means the Lean package `flt_e2e` in [TianyiPeng/fermats-last-theorem](https://github.com/TianyiPeng/fermats-last-theorem). We use its results on modular curves, Jacobians and Hecke actions. The proof does not assume the conclusion of Fermat's Last Theorem.
+FLT here means the Lean package `flt_e2e` in [anthropics/fermats-last-theorem](https://github.com/anthropics/fermats-last-theorem). We use its results on modular curves, Jacobians and Hecke actions. The proof does not assume the conclusion of Fermat's Last Theorem.
 
 | Upstream result | Role in this proof |
 | --- | --- |
-| [Vélu quotient and modular polynomial](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/Theorems/Thm_ModularCurve_ModularPolynomialData_isRoot_map_j_veluQuotient_j_of_addOrderOf_eq_of_isAlgClosed.lean) | I7 relates the given cyclic subgroup to a point on the modular curve. |
-| [Finiteness of Eisenstein quotient invariants](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/Theorems/Thm_ModularCurve_eisensteinQuotientInvariantsFiniteAt_heckeModuleBar.lean) | Together with nonvanishing of the cuspidal class and the Eisenstein ideal action, this gives a single $`t`$ with both required properties. |
-| [Integral model and function field identification](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/P2M/Sol/S_ModularCurve_exists_dRModelPackage_ffPin.lean) and [relative Picard theory for two-line degenerations](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/P2M/Sol/S_AlgebraicGeometry_RelPicard_isLFPSurj_relSubPicPresheaf_algEquivZeroCut_baseChange_of_twoLineDegenerations.lean) | I8 retains the formula for the infinity section and proves the openness needed for integral extension on the bad fibre. |
+| [Vélu quotient and modular polynomial](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_ModularCurve_ModularPolynomialData_isRoot_map_j_veluQuotient_j_of_addOrderOf_eq_of_isAlgClosed.lean) | I7 relates the given cyclic subgroup to a point on the modular curve. |
+| [Finiteness of Eisenstein quotient invariants](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_ModularCurve_eisensteinQuotientInvariantsFiniteAt_heckeModuleBar.lean) | Together with nonvanishing of the cuspidal class and the Eisenstein ideal action, this gives a single $`t`$ with both required properties. |
+| [Integral model and function field identification](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_ModularCurve_exists_dRModelPackage_ffPin.lean) and [relative Picard theory for two-line degenerations](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_AlgebraicGeometry_RelPicard_isLFPSurj_relSubPicPresheaf_algEquivZeroCut_baseChange_of_twoLineDegenerations.lean) | I8 retains the formula for the infinity section and proves the openness needed for integral extension on the bad fibre. |
 
 The [import index](docs/FLT-imports.md) maps **71 direct FLT imports** to the local files using them. Several proofs also adapt upstream constructions. [Third-party notes](THIRD_PARTY.md) identify their sources and changes.
 
 ### Pinned versions
 
-| Component | Revision used for verification |
+| Component | Current pin |
 | --- | --- |
 | Lean | [`leanprover/lean4:v4.33.1`](lean-toolchain) |
-| FLT · `flt_e2e` | [`9e5f05a13048588eeef806e16f4cb2161801bc8a`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) |
+| FLT · `flt_e2e` | [`6e837e75355538c7f80bab5b956861e86c4eacc2`](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) |
 | Mathlib · inherited from FLT | [`db584cd6d46c92f209a44c0f1c829460d327499d`](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d) |
 
 [lakefile.toml](lakefile.toml) pins FLT and the build options. [lake-manifest.json](lake-manifest.json) records the resolved revisions of all dependencies. Keep both files when reproducing the build. The library refers to some internal upstream declarations, so changes of revision or Lean version require verification.
 
-**Note.** I compiled the FLT dependencies for this proof on an AWS Spot instance, covering all **10,888 FLT modules** required by this project. The initial build covered 10,866 modules, and subsequent builds added the remaining 22. All source digests matched the pinned revision. Tracing the main theorem’s proof terms showed that **10,565 FLT modules** contributed declarations to the proof.
+### Dependency change and verification scope
 
-This check covered the FLT dependencies of this project. I did not run the full FLT `FinalCheck` target. Assessing whether the formal statement captures the intended mathematics still requires human review.
+Using [TianyiPeng `9e5f05a1`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a), I compiled all **10,888 FLT modules** required by this project on AWS Spot. The initial build covered 10,866 modules, and subsequent builds added 22. I then reused the dependency cache to build and replay the 117 local library modules and checked the examples separately. Tracing the main theorem’s proof terms identified **10,565 FLT modules** that supplied declarations.
+
+After switching to Anthropic `6e837e75`, I traced the 71 direct imports locally. All 10,888 source paths, Git blob IDs, sizes and SHA-256 digests matched the previous build’s source manifest. Both upstream revisions have identical Lake configuration, lockfiles and Lean toolchain specifications. The switch was checked locally at the source and configuration level. The compilation and kernel replay records refer to the earlier TianyiPeng build and cover this project and its dependencies. See the [verification record](docs/Verification.md).
 
 ## Build and verification
-
-After organizing the proof as a standalone repository, I reused the compiled dependencies, rebuilt the 117 local library modules and checked the examples separately. See the [verification record](docs/Verification.md) for details.
 
 On Linux with [Elan](https://github.com/leanprover/elan), Git and Python 3, run the following from the repository root. The first build needs network access and substantial disk space. Set `LEAN_NUM_THREADS` to limit concurrency.
 

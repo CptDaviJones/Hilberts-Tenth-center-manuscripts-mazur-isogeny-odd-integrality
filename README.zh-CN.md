@@ -108,33 +108,33 @@ from_local_regular → from_denominators → from_coefficients
 
 ## 为什么需要 FLT
 
-这里的 FLT 指 [TianyiPeng/fermats-last-theorem](https://github.com/TianyiPeng/fermats-last-theorem) 中的 Lean 库 `flt_e2e`。本题使用其中关于模曲线、雅可比簇和 Hecke 作用的成果。证明没有把费马大定理的最终结论当作前提。
+这里的 FLT 指 [anthropics/fermats-last-theorem](https://github.com/anthropics/fermats-last-theorem) 中的 Lean 库 `flt_e2e`。本题使用其中关于模曲线、雅可比簇和 Hecke 作用的成果。证明没有把费马大定理的最终结论当作前提。
 
 | 需要的上游结果 | 本项目如何使用 |
 | --- | --- |
-| [Vélu 商与模多项式](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/Theorems/Thm_ModularCurve_ModularPolynomialData_isRoot_map_j_veluQuotient_j_of_addOrderOf_eq_of_isAlgClosed.lean) | I7 将题目给出的循环子群接到模曲线上的点。 |
-| [Eisenstein 商不变元的有限性](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/Theorems/Thm_ModularCurve_eisensteinQuotientInvariantsFiniteAt_heckeModuleBar.lean) | 结合尖点类非零和 Eisenstein 理想的作用，选出同时满足两项条件的 $`t`$。 |
-| [整模型及函数域的识别](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/P2M/Sol/S_ModularCurve_exists_dRModelPackage_ffPin.lean) 与[两条直线退化时的相对 Picard 理论](https://github.com/TianyiPeng/fermats-last-theorem/blob/9e5f05a13048588eeef806e16f4cb2161801bc8a/P2M/Sol/S_AlgebraicGeometry_RelPicard_isLFPSurj_relSubPicPresheaf_algEquivZeroCut_baseChange_of_twoLineDegenerations.lean) | I8 保留无穷远截面的具体公式，在坏纤维上证明所需的开性并建立整延拓。 |
+| [Vélu 商与模多项式](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_ModularCurve_ModularPolynomialData_isRoot_map_j_veluQuotient_j_of_addOrderOf_eq_of_isAlgClosed.lean) | I7 将题目给出的循环子群接到模曲线上的点。 |
+| [Eisenstein 商不变元的有限性](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_ModularCurve_eisensteinQuotientInvariantsFiniteAt_heckeModuleBar.lean) | 结合尖点类非零和 Eisenstein 理想的作用，选出同时满足两项条件的 $`t`$。 |
+| [整模型及函数域的识别](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_ModularCurve_exists_dRModelPackage_ffPin.lean) 与[两条直线退化时的相对 Picard 理论](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_AlgebraicGeometry_RelPicard_isLFPSurj_relSubPicPresheaf_algEquivZeroCut_baseChange_of_twoLineDegenerations.lean) | I8 保留无穷远截面的具体公式，在坏纤维上证明所需的开性并建立整延拓。 |
 
 [完整导入索引](docs/FLT-imports.md) 将 **71 个直接导入**逐一对应到本地源文件。部分证明还改写了上游的构造，具体来源和修改见 [第三方说明](THIRD_PARTY.md)。
 
 ### 锁定版本
 
-| 组件 | 本次核验使用的版本 |
+| 组件 | 当前锁定版本 |
 | --- | --- |
 | Lean | [`leanprover/lean4:v4.33.1`](lean-toolchain) |
-| FLT · `flt_e2e` | [`9e5f05a13048588eeef806e16f4cb2161801bc8a`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) |
+| FLT · `flt_e2e` | [`6e837e75355538c7f80bab5b956861e86c4eacc2`](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) |
 | Mathlib · 由 FLT 引入 | [`db584cd6d46c92f209a44c0f1c829460d327499d`](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d) |
 
 [lakefile.toml](lakefile.toml) 固定 FLT 提交和编译选项，[lake-manifest.json](lake-manifest.json) 记录所有依赖的实际提交。复现时保留这两个文件。库直接引用了上游部分内部实现，切换分支或 Lean 版本后需要重新检查。
 
-**注**　关于本证明依赖的 FLT 模块，本人在一台 AWS Spot 服务器上进行了编译，覆盖了本题所需的全部 **10,888 个 FLT 模块**。首次构建覆盖 10,866 个模块，后续补齐 22 个。所有模块的源码摘要均与锁定版本一致。沿主定理的证明项追踪，其中 **10,565 个 FLT 模块**实际提供了证明所用的声明。
+### 依赖切换与核验范围
 
-此次核验仅覆盖本题所需的 FLT 依赖，未运行完整 FLT 的 `FinalCheck`。形式化命题是否准确表达原数学问题仍需对照题面审阅。
+此前我使用 [TianyiPeng `9e5f05a1`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) 在 AWS Spot 上分批编译了本题所需的 **10,888 个 FLT 模块**，首次覆盖 10,866 个，后续补齐 22 个。随后我复用依赖缓存，编译并重放了本项目的 117 个库模块，单独检查了示例。追踪主定理的证明项时，共有 **10,565 个 FLT 模块**提供了声明。
+
+切换到 Anthropic `6e837e75` 后，我在本地从 71 个直接导入的模块出发，逐项核对了全部 10,888 份源码的路径、Git 对象、大小和 SHA-256 摘要，结果与此前的构建清单完全一致。两版上游的 Lake 配置、锁定文件和 Lean 工具链也相同。本次切换只做了本地源码与配置检查。编译和内核重放记录对应先前的 TianyiPeng 版本，范围限于本题及其依赖。详见[核验记录](docs/Verification.md)。
 
 ## 构建和核验
-
-整理为独立仓库后，我复用了上述依赖缓存，重新编译了本项目的 117 个库模块，并单独检查了示例。具体结果见[核验记录](docs/Verification.md)。
 
 在装有 [Elan](https://github.com/leanprover/elan)、Git 和 Python 3 的 Linux 上，从仓库根目录执行以下命令。第一次构建需要联网拉取依赖，建议预留充足磁盘空间。可用 `LEAN_NUM_THREADS` 限制并发。
 

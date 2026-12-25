@@ -4,8 +4,8 @@ import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
 import Theorems.Thm_ModularCurve_cuspidalClass_ne_zero
 import Theorems.Thm_ModularCurve_eisensteinIdeal_smul_cuspidalClass_heckeModuleBar
 
-/-! Entry for TianyiPeng/fermats-last-theorem, revision
-9e5f05a13048588eeef806e16f4cb2161801bc8a.
+/-! Entry for anthropics/fermats-last-theorem, revision
+6e837e75355538c7f80bab5b956861e86c4eacc2.
 TwoCusps combines this arithmetic result with the geometric argument. -/
 
 namespace MazurDescent
