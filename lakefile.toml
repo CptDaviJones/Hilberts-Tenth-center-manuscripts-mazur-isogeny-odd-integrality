@@ -1,0 +1,16 @@
+name = "mazurOdd"
+defaultTargets = ["MazurOdd"]
+
+[leanOptions]
+autoImplicit = false
+maxHeartbeats = 4000000
+synthInstance.maxHeartbeats = 400000
+backward.isDefEq.respectTransparency.types = false
+
+[[require]]
+name = "flt_e2e"
+git = "https://github.com/TianyiPeng/fermats-last-theorem.git"
+rev = "9e5f05a13048588eeef806e16f4cb2161801bc8a"
+
+[[lean_lib]]
+name = "MazurOdd"

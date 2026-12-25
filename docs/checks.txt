@@ -1,0 +1,179 @@
++ python3 scripts/verify.py --closure
+Statement SHA-256 60b7f8ea3e93e2a9b984e6d5192aaebd7b435e3394f44e012b30b84b887c2292
+Local modules: 117. Direct FLT imports: 71.
++ lake --log-level=error build
+Build completed successfully (19712 jobs).
++ git -C .lake/packages/flt_e2e rev-parse HEAD
+9e5f05a13048588eeef806e16f4cb2161801bc8a
++ git -C .lake/packages/mathlib rev-parse HEAD
+db584cd6d46c92f209a44c0f1c829460d327499d
++ lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake env lean Examples.lean
+'Conjectures.CenterManuscripts.MazurIsogenyOddIntegrality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspDisk.Generic.Fibre.bad_reduction_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspDisk.Generic.Fibre.via_actual_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurApplication.rational_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurApplication.five_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurApplication.level_not_dvd_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MazurApplication.j_den_power_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -j2 -s65536 --run scripts/ProofClosure.lean --imports
+SCANNED 50000 declarations
+SCANNED 100000 declarations
+SCANNED 150000 declarations
+SCANNED 200000 declarations
+SCANNED 250000 declarations
+SCANNED 300000 declarations
+ROOT Conjectures.CenterManuscripts.MazurIsogenyOddIntegrality
+DECLARATIONS 307857
+AXIOM Quot.sound
+AXIOM Classical.choice
+AXIOM propext
+PARTIAL_OR_UNSAFE 0
+MODULES 14950
+FLT_IMPORT_COUNT 10888
+FLT_USED_COUNT 10565
+STAGE CuspDisk.point_native true
+STAGE CuspDisk.actual_parameter true
+STAGE MazurDescent.arithmetic_descent true
+STAGE ModularCurve.eisensteinQuotientInvariantsFiniteAt_heckeModuleBar true
+STAGE CuspDisk.Generic.Fibre.bad_open true
+STAGE CuspDisk.Generic.Fibre.near_graph true
+STAGE CuspDisk.Generic.Fibre.near_aj true
+STAGE CuspDisk.Generic.Fibre.cert_proj true
+STAGE CuspDisk.Generic.Fibre.integral_exists true
+STAGE CuspDisk.Generic.Fibre.uniform_stalk true
+STAGE CuspDisk.Generic.Fibre.stalk_extension true
+STAGE CuspDisk.Generic.Fibre.stalk_regular true
+STAGE CuspDisk.Generic.Fibre.regular_at_origin true
+STAGE CuspDisk.Generic.Fibre.from_local_regular true
+STAGE CuspDisk.Generic.Fibre.clean_of_regular true
+STAGE CuspDisk.Generic.Fibre.arc_of_extension true
+STAGE CuspDisk.Points.point_torsion true
+STAGE FLTAudit.CuspLog.exists_primeWord_tsum_ne_zero true
+STAGE CuspDisk.Generic.rigid_generic true
+STAGE CuspDisk.Generic.fixes_specialization true
+STAGE CuspDisk.Generic.two_cusps true
+CLOSURE_OK
+FLT source set SHA-256 fc75a62e5d1cda4bae54ece102f64c4de85d2db54fe0b8ef2f7b3055e7cc2dd7
+All requested checks passed.
+
++ LEAN_NUM_THREADS=3 lake env leanchecker -v MazurOdd
+replaying MazurOdd
+replaying MazurOdd.AtCuspPrime
+replaying MazurOdd.CurvePin
+replaying MazurOdd.RigidArc
+replaying MazurOdd.PointZero
+replaying MazurOdd.CertProjection
+replaying MazurOdd.PrimeOrbit
+replaying MazurOdd.CenterOrder
+replaying MazurOdd.PoleVal
+replaying MazurOdd.LocalRegular
+replaying MazurOdd.LargeRoot
+replaying MazurOdd.SinglePrime
+replaying MazurOdd.CoeffSteps
+replaying MazurOdd.Weight
+replaying MazurOdd.HeckeDual
+replaying MazurOdd.OtherCusp
+replaying MazurOdd.CenterPoint
+replaying MazurOdd.NativeTarget
+replaying MazurOdd.MoveArc
+replaying MazurOdd.GenericPull
+replaying MazurOdd.IntegralReduction
+replaying MazurOdd.PrimeBranches
+replaying MazurOdd.DiskPoint
+replaying MazurOdd.Detection
+replaying MazurOdd.PoleDescent
+replaying MazurOdd.Vanishing
+replaying MazurOdd.FLTEntry
+replaying MazurOdd.FiniteChart
+replaying MazurOdd.CenterOmega
+replaying MazurOdd.RationalLift
+replaying MazurOdd.DiskJ
+replaying MazurOdd.PullOperator
+replaying MazurOdd.PolynomialAction
+replaying MazurOdd.CuspLog
+replaying MazurOdd.JIntegral
+replaying MazurOdd.MazurIsogenyOddIntegrality
+replaying MazurOdd.ReduceAt
+replaying MazurOdd.Primitive
+replaying MazurOdd.DiskEval
+replaying MazurOdd.FinalCriterion
+replaying MazurOdd.DiskSections
+replaying MazurOdd.FromModel
+replaying MazurOdd.StableVelu
+replaying MazurOdd.IntLatticeStep
+replaying MazurOdd.CuspSection
+replaying MazurOdd.PoleBound
+replaying MazurOdd.CenterHom
+replaying MazurOdd.FibreClass
+replaying MazurOdd.PointChart
+replaying MazurOdd.ActualPoleCore
+replaying MazurOdd.ArcComparison
+replaying MazurOdd.ChartGlue
+replaying MazurOdd.FiniteDescent
+replaying MazurOdd.FibreAction
+replaying MazurOdd.JetBridge
+replaying MazurOdd.DiskBridge
+replaying MazurOdd.OpenDisk
+replaying MazurOdd.SpanZero
+replaying MazurOdd.MarkedCert
+replaying MazurOdd.TranslateDiff
+replaying MazurOdd.BadOpen
+replaying MazurOdd.OrderedPlace
+replaying MazurOdd.FieldForm
+replaying MazurOdd.Covector
+replaying MazurOdd.StablePlace
+replaying MazurOdd.Denominator
+replaying MazurOdd.IntegralAJ
+replaying MazurOdd.CuspMax
+replaying MazurOdd.IntegralConclusion
+replaying MazurOdd.PoleDerivative
+replaying MazurOdd.ExactGap
+replaying MazurOdd.IntegralCriterion
+replaying MazurOdd.PointTrace
+replaying MazurOdd.TwoCusps
+replaying MazurOdd.GraphFibre
+replaying MazurOdd.VelocityDetect
+replaying MazurOdd.DescendGraph
+replaying MazurOdd.CuspPrime
+replaying MazurOdd.FibrePlaces
+replaying MazurOdd.BaseGraph
+replaying MazurOdd.AffineGen
+replaying MazurOdd.Triple
+replaying MazurOdd.LeadingTerm
+replaying MazurOdd.PointOpen
+replaying MazurOdd.ZeroLift
+replaying MazurOdd.ActualHecke
+replaying MazurOdd.GraphNatural
+replaying MazurOdd.GenericJet
+replaying MazurOdd.PrimeShape
+replaying MazurOdd.PointLin
+replaying MazurOdd.SpDetect
+replaying MazurOdd.PointSpec
+replaying MazurOdd.Depth
+replaying MazurOdd.FibreDistinct
+replaying MazurOdd.LatDiff
+replaying MazurOdd.DiskExtension
+replaying MazurOdd.GraphPair
+replaying MazurOdd.ArcIter
+replaying MazurOdd.KernelDescent
+replaying MazurOdd.AJModel
+replaying MazurOdd.Slope
+replaying MazurOdd.ArcDiff
+replaying MazurOdd.GeometricInterface
+replaying MazurOdd.OverRat
+replaying MazurOdd.NearAJ
+replaying MazurOdd.Shift
+replaying MazurOdd.IntegralChart
+replaying MazurOdd.CoeffLift
+replaying MazurOdd.ValFamily
+replaying MazurOdd.NeronAction
+replaying MazurOdd.CuspPair
+replaying MazurOdd.ActualPole
+replaying MazurOdd.FibreSum
+replaying MazurOdd.OriginLift
+replaying MazurOdd.StalkAJ
+replaying MazurOdd.GaloisData
+replaying MazurOdd.TraceFromPoints
+[exit 0]

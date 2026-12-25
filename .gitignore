@@ -1,0 +1,13 @@
+/.lake/
+**/__pycache__/
+*.pyc
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
