@@ -18,9 +18,9 @@ This project depends on [anthropics/fermats-last-theorem at `6e837e75`](https://
 | [BaseGraph](MazurOdd/BaseGraph.lean) | [Algebraic equivalence in the relative Picard scheme](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Definitions/Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut.lean) | Applies the pullback calculation over a local base. 在局部底概形上改写拉回计算。 |
 | [DescendGraph](MazurOdd/DescendGraph.lean) | [Poincaré line bundle and Abel–Jacobi base change](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_AlgebraicGeometry_RelPicard_nonempty_poincare_pullbackAlong_iso_lineBundle_tensor_idealModule_of_abelJacobi_baseChange.lean) | Compares on the original pullback over the integral curve. 回到整曲线的原始拉回上比较。 |
 
-The original adaptations and the Spot build used [TianyiPeng 9e5f05a1](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a). The Lean source comments preserve that provenance. The [current Anthropic dependency](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) has identical Git trees for Definitions, P2M and Theorems, and identical Lake configuration, toolchain and attribution files.
+The original adaptations and the first Spot build used [TianyiPeng 9e5f05a1](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a). The Lean source comments preserve that provenance. The [current Anthropic dependency](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) has identical Git trees for Definitions, P2M and Theorems, and identical Lake configuration, toolchain and attribution files. The [December 26 rebuild](docs/Verification.md) used the Anthropic repository.
 
-本项目最初参考 TianyiPeng 版本改写证明，并用该版本在 Spot 上编译。Lean 文件中的来源注释保留了这一记录。当前 Anthropic 版本的三个源码目录、构建配置、工具链和署名文件与当时一致。
+本项目最初参考 TianyiPeng 版本改写证明，首次在 Spot 上编译时使用的也是该版本。Lean 文件中的来源注释保留了这一记录。当前 Anthropic 版本的三个源码目录、构建配置、工具链和署名文件与当时一致。[12 月 26 日的重新编译](docs/Verification.md)使用了 Anthropic 仓库。
 
 The upstream notices apply to their respective material. No separate license for original contributions has been selected in this review copy.
 

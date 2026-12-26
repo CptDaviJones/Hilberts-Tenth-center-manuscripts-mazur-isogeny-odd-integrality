@@ -128,11 +128,11 @@ from_local_regular → from_denominators → from_coefficients
 
 [lakefile.toml](lakefile.toml) 固定 FLT 提交和编译选项，[lake-manifest.json](lake-manifest.json) 记录所有依赖的实际提交。复现时保留这两个文件。库直接引用了上游部分内部实现，切换分支或 Lean 版本后需要重新检查。
 
-### 依赖切换与核验范围
+### AWS Spot 重新编译与核验 · 2026 年 12 月 26 日
 
-此前我使用 [TianyiPeng `9e5f05a1`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) 在 AWS Spot 上分批编译了本题所需的 **10,888 个 FLT 模块**，首次覆盖 10,866 个，后续补齐 22 个。随后我复用依赖缓存，编译并重放了本项目的 117 个库模块，单独检查了示例。追踪主定理的证明项时，共有 **10,565 个 FLT 模块**提供了声明。
+我在 AWS Spot 上重新拉取了[本项目 `064bc794`](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/tree/064bc7947dd0fac06a6cc0e8c285fa7c7c78066d)，使用 [Anthropic FLT `6e837e75`](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) 完成了重新编译。构建覆盖本题所需的全部 **10,888 个 FLT 模块**，其中 **10,565 个**为主定理提供了声明。加载各自的依赖后，**全部 117 个本地库模块**均通过 Lean 内核重放。
 
-切换到 Anthropic `6e837e75` 后，我在本地从 71 个直接导入的模块出发，逐项核对了全部 10,888 份源码的路径、Git 对象、大小和 SHA-256 摘要，结果与此前的构建清单完全一致。两版上游的 Lake 配置、锁定文件和 Lean 工具链也相同。本次切换只做了本地源码与配置检查。编译和内核重放记录对应先前的 TianyiPeng 版本，范围限于本题及其依赖。详见[核验记录](docs/Verification.md)。
+[123 份构建与核验输入](docs/inputs.sha256)均与受检提交逐字节一致。主定理和另外六项声明只依赖 `propext`、`Classical.choice` 和 `Quot.sound` 三项公理。详见[核验记录](docs/Verification.md)和[检查输出](docs/checks.txt)。
 
 ## 构建和核验
 

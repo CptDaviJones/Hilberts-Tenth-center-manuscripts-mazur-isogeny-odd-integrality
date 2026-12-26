@@ -2,13 +2,15 @@
 
 [English](../README.md) · [中文](../README.zh-CN.md) · [Import index · 导入索引](FLT-imports.md) · [Check output · 检查输出](checks.txt)
 
-## Dependency change · 依赖变更
+## AWS Spot rebuild · AWS Spot 重新编译
 
-The current [Anthropic revision](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) and the [TianyiPeng revision used for the Spot build](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) have identical Git trees for Definitions, P2M and Theorems. The upstream `lakefile.lean`, `lake-manifest.json` and `lean-toolchain` files also match byte for byte. Starting at the 71 direct imports, a local comparison matched all 10,888 paths, Git blob IDs, sizes and SHA-256 digests. The build and replay results below and the archived `checks.txt` refer to the earlier run. The Anthropic pin has been checked at the source and configuration level only.
+**PASS · 2026-12-26 00:45:50 UTC** · [Tested commit · 受检提交 `064bc794`](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/tree/064bc7947dd0fac06a6cc0e8c285fa7c7c78066d) · [Anthropic FLT `6e837e75`](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) · [Input hashes · 输入摘要](inputs.sha256)
 
-本地核对了两个固定提交的三个源码目录及上游 Lake 配置、依赖锁定文件与工具链。由 71 个导入入口递归得到的 10,888 份源码路径、Git 对象、大小和 SHA-256 摘要全部相同。下表和 `checks.txt` 中的编译及重放记录来自 TianyiPeng 版本。切换至 Anthropic 地址后已完成源码与配置核对，尚未重新构建。
+The worker checked out the tested commit and built `MazurOdd` with the pinned Anthropic dependency on a fresh volume. After one restart it resumed from the outputs of this run. The OVH host recorded a pass after checking the build, dependency revision, source files, proof dependencies, named steps, axiom reports and replay. All 123 files in the worker's [input manifest](inputs.sha256) match the Git contents of the tested commit. They cover the Lean sources, verification scripts, Lake configuration, lockfile and toolchain specification.
 
-## Previous build · 历史构建记录
+Spot 实例在新磁盘上拉取受检提交，使用锁定的 Anthropic 依赖构建 `MazurOdd`。实例中途重启一次，随后复用本轮已生成的文件继续编译。OVH 在核对构建、依赖版本、源码、证明依赖、指定步骤、公理报告和内核重放后记录了通过结果。实例生成的[输入清单](inputs.sha256)涵盖 Lean 源码、核验脚本、Lake 配置、依赖锁定文件及工具链版本，全部 123 份文件都与受检提交中的 Git 文件内容一致。
+
+## Results · 核验结果
 
 The target is [L-center-manuscripts-mazur-isogeny-odd-integrality](https://www.goldbach.tech/api/v1/tasks/L-center-manuscripts-mazur-isogeny-odd-integrality). The [public theorem](../MazurOdd.lean) preserves the qualified name and literal proposition from the task snapshot. [The verification script](../scripts/verify.py) checks the stored digest of the proposition, from `by` through `E.j.den`, in UTF-8 with LF newlines and no trailing newline. It does not retrieve the live task.
 
@@ -17,8 +19,8 @@ The target is [L-center-manuscripts-mazur-isogeny-odd-integrality](https://www.g
 | Check · 检查 | Result · 结果 |
 | --- | --- |
 | Statement SHA-256 · 命题正文 | `60b7f8ea3e93e2a9b984e6d5192aaebd7b435e3394f44e012b30b84b887c2292` |
-| Environment · 环境 | Linux x86-64, Lean 4.33.1 · [toolchain](../lean-toolchain) · [original lockfile](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/blob/f36ab0f08739713392c0133e2f79146206bfabc6/lake-manifest.json) |
-| `lake build` | 117 local library modules, including the entry point · 117 个本地库模块，含原题入口 |
+| Environment · 环境 | Linux x86-64, Lean 4.33.1 · [toolchain](../lean-toolchain) · [lockfile](../lake-manifest.json) |
+| `lake build` | Passed, 19,712 Lake jobs · 构建通过，共 19,712 个 Lake 任务 |
 | `lake env lean Examples.lean` | Direct assembly and four applications passed · 三步直接组合和四个推论均通过 |
 | `#print axioms` | 7 reports, each containing exactly `propext`, `Classical.choice` and `Quot.sound` · 7 项结果均只含这三项 |
 | `leanchecker -v MazurOdd` | 117/117 local modules replayed with imports loaded · 全部本地库模块在加载各自依赖后通过重放 |
@@ -29,9 +31,9 @@ The declaration count includes definitions, types and proof terms from Lean, Mat
 
 声明总数包括 Lean、Mathlib、FLT 和本项目中的定义、类型与证明项。审计从原题定理出发，递归追踪常量以及相关归纳类型、构造子和商类型原语。脚本要求指定步骤确实出现在原题定理的依赖中。[示例](../Examples.lean) 里的推论作为外部调用单独检查。
 
-Of the 117 local library modules, 102 contribute declarations to this audit. The build also includes supporting results for other formulations. For instance, [ExactGap.lean](../MazurOdd/ExactGap.lean) proves `clean_iff_extends`, used in the stronger `uniform_extension` and in the example assembly. The main entry point goes through the coefficient criterion instead.
+For example, [ExactGap.lean](../MazurOdd/ExactGap.lean) proves `clean_iff_extends`, used in the stronger `uniform_extension` and in the example assembly. The main theorem uses the coefficient criterion.
 
-117 个本地库模块中，有 102 个为主定理的依赖审计提供了声明。其余模块随库一同构建，也服务于其他表述。例如 [ExactGap.lean](../MazurOdd/ExactGap.lean) 中的 `clean_iff_extends` 用于更强的 `uniform_extension` 和示例组合。主定理直接经过系数判据。
+例如，[ExactGap.lean](../MazurOdd/ExactGap.lean) 中的 `clean_iff_extends` 用于更强的 `uniform_extension` 和示例组合。主定理直接经过系数判据。
 
 ## What the Spot build covered · Spot 构建覆盖了什么
 
@@ -41,9 +43,9 @@ Of the 117 local library modules, 102 contribute declarations to this audit. The
 | 10,888 | FLT modules in the transitive import graph · 递归导入的 FLT 模块，包含直接导入 |
 | 10,565 | FLT modules contributing declarations to the theorem audit · 原题证明依赖审计中实际提供声明的 FLT 模块 |
 
-The earlier AWS Spot logs record `Built` for 10,866 of these 10,888 modules in the initial run and for the remaining 22 in follow-up runs. Counts use distinct module names in `Definitions`, `P2M` and `Theorems`. We matched the source files against the [FLT revision used for the Spot build](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) and checked for the corresponding `.olean` files in both working copies. In the standalone checkout each imported source also matched its blob ID in the pinned Git tree. For the standalone build, the local library started without compiled outputs and reused the dependency cache. Timing and the number of Lake jobs vary with the cache.
+The FLT counts use distinct module names. An independent source check on OVH traced the 71 imports to 505 files under `Definitions`, 5,192 under `P2M` and 5,191 under `Theorems`. The paths, Git blob IDs, sizes and SHA-256 digests matched the source manifest from the [TianyiPeng `9e5f05a1`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) build. The [previous check output](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/blob/064bc7947dd0fac06a6cc0e8c285fa7c7c78066d/docs/checks.txt) is preserved in Git history. The [current output](checks.txt) records the Anthropic and Mathlib revisions read from the worker's checkouts.
 
-先前 AWS Spot 的构建日志中，首次运行记录了相关模块中的 10,866 个，后续运行记录了其余 22 个，均有 `Built` 记录。统计按 `Definitions`、`P2M` 和 `Theorems` 下的模块名去重。我们核对了两份工作目录中的源码摘要和相应 `.olean` 文件。独立项目中每份导入源码也逐一匹配了锁定提交中对应的 Git 文件对象标识。独立项目重新编译了本地库，复用了外部依赖缓存。Lake 的任务数会受缓存影响，不能直接当作模块数。
+FLT 模块按名称去重。OVH 从 71 个直接导入的模块独立追踪源码，得到 `Definitions` 下 505 份、`P2M` 下 5,192 份、`Theorems` 下 5,191 份。文件路径、Git 对象标识、大小和 SHA-256 摘要均与 [TianyiPeng `9e5f05a1`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a) 构建时的源码清单相符。Git 历史保留了[上次检查输出](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/blob/064bc7947dd0fac06a6cc0e8c285fa7c7c78066d/docs/checks.txt)。[本次检查输出](checks.txt)记录了从实例工作目录读取的 Anthropic 和 Mathlib 实际提交。
 
 `--closure` also checks the imported FLT source set. For each file in lexicographic path order, the script hashes its LF-normalized content and appends the lowercase hex digest, two spaces, the path relative to the FLT root and an LF to a SHA-256 computation. The resulting digest is
 
@@ -55,15 +57,20 @@ fc75a62e5d1cda4bae54ece102f64c4de85d2db54fe0b8ef2f7b3055e7cc2dd7
 
 ## Check the current revision · 复核当前版本
 
-Run from the root with pinned dependencies. The Python script uses only the standard library. The second command includes the checks from the first and adds the proof traversal and replay. The project is large. Reduce the thread count on machines with less RAM.
+From the repository root on Linux, first check the input hashes using LF line endings. The remaining commands reproduce the build, proof audit and kernel replay. Reduce thread counts on smaller machines. The number of Lake jobs is distinct from the module count.
 
-在仓库根目录执行，保留锁定依赖。Python 脚本只使用标准库。第二条命令包含第一条的全部检查，并增加证明依赖追踪与内核重放。内存较小时可降低并发。
+在 Linux 仓库根目录执行以下命令。第一条按 LF 换行核对输入摘要，其余命令依次复现构建、证明审计和内核重放。内存较小时可调低并发数。Lake 任务数与模块数的统计口径不同。
 
 ```sh
-python3 scripts/verify.py
-LEAN_NUM_THREADS=3 python3 scripts/verify.py --closure --replay
+sha256sum -c docs/inputs.sha256
+export MATHLIB_NO_CACHE_ON_UPDATE=1
+LEAN_NUM_THREADS=28 lake build
+LEAN_NUM_THREADS=4 python3 -u scripts/verify.py --closure
+LEAN_NUM_THREADS=3 lake env leanchecker -v MazurOdd
 ```
 
-The build emits linter suggestions and deprecation warnings. A successful replay checks each local module against its loaded imports with Lean's own kernel. We did not replay the entire upstream library into an empty environment or run FLT's `FinalCheck`. The historical compilation log counts are recorded observations. A cached rerun will typically skip already built files. Matching the formal statement with its intended interpretation still calls for mathematical review. No Goldbach submission or approval is implied.
+## Scope · 核验范围
 
-构建会输出风格建议及弃用警告。重放使用 Lean 自带的内核，在载入相应依赖后逐个检查本地模块。本次没有从空环境重放整个上游库，也没有运行 FLT 的 `FinalCheck`。历史编译数量来自当时的日志，使用缓存复跑时通常会跳过已编译文件。数学含义仍需人工对照原题核查。以上结果不代表 Goldbach 已收到或验收该证明。
+Lean's kernel replayed the 117 local modules with their imports loaded. This run did not replay the entire upstream library from an empty environment or run FLT's `FinalCheck`. The intended mathematical meaning still calls for review against the original problem. Submission and acceptance by [goldbach.tech](https://www.goldbach.tech/) are separate steps.
+
+Lean 内核在载入各自依赖后重放了 117 个本地模块。本次没有从空环境重放整个上游库，也没有运行 FLT 的 `FinalCheck`。形式化命题的数学含义仍需人工对照原题核查。向 [goldbach.tech](https://www.goldbach.tech/) 提交和平台验收是后续独立步骤。

@@ -128,11 +128,11 @@ The [import index](docs/FLT-imports.md) maps **71 direct FLT imports** to the lo
 
 [lakefile.toml](lakefile.toml) pins FLT and the build options. [lake-manifest.json](lake-manifest.json) records the resolved revisions of all dependencies. Keep both files when reproducing the build. The library refers to some internal upstream declarations, so changes of revision or Lean version require verification.
 
-### Dependency change and verification scope
+### AWS Spot rebuild · 26 December 2026
 
-Using [TianyiPeng `9e5f05a1`](https://github.com/TianyiPeng/fermats-last-theorem/tree/9e5f05a13048588eeef806e16f4cb2161801bc8a), I compiled all **10,888 FLT modules** required by this project on AWS Spot. The initial build covered 10,866 modules, and subsequent builds added 22. I then reused the dependency cache to build and replay the 117 local library modules and checked the examples separately. Tracing the main theorem’s proof terms identified **10,565 FLT modules** that supplied declarations.
+I rebuilt [the proof at `064bc794`](https://github.com/CptDaviJones/Hilberts-Tenth-center-manuscripts-mazur-isogeny-odd-integrality/tree/064bc7947dd0fac06a6cc0e8c285fa7c7c78066d) on AWS Spot using [Anthropic FLT `6e837e75`](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2) in a fresh checkout. The build covered all **10,888 FLT modules** imported by this project. Of these, **10,565** supplied declarations used by the main theorem. Lean's kernel replayed **all 117 local library modules** with their imports loaded.
 
-After switching to Anthropic `6e837e75`, I traced the 71 direct imports locally. All 10,888 source paths, Git blob IDs, sizes and SHA-256 digests matched the previous build’s source manifest. Both upstream revisions have identical Lake configuration, lockfiles and Lean toolchain specifications. The switch was checked locally at the source and configuration level. The compilation and kernel replay records refer to the earlier TianyiPeng build and cover this project and its dependencies. See the [verification record](docs/Verification.md).
+All [123 build and verification inputs](docs/inputs.sha256) matched the tested commit byte for byte. The main theorem and the six other declarations checked use only `propext`, `Classical.choice` and `Quot.sound`. See the [verification record](docs/Verification.md) and [check output](docs/checks.txt).
 
 ## Build and verification
 
